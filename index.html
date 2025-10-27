@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="stylesheet.css">
+	<title>Mcdollibee</title>
+</head>
+<body class="index-page">
+<header>
+	<h1>Mcdollibee</h1>
+</header>
+
+
+<section>
+	<nav>
+		<h2>Welcome!</h2>
+		<form id="userForm" onsubmit="saveData(event)">
+
+			<label for="username">Name:</label><br>
+			<input type="text" id="username" placeholder="Enter your name" required><br>
+
+ 			<label for="contact">Enter your number:</label>
+			<input type="text" id="contact" minlength="11" maxlength="11" placeholder="Enter your phone number" required><br>
+
+			<label for="address">Enter your location:</label>
+			<input type="text" id="address" placeholder="Enter your address" required><br><br>
+	
+			<label>Please select your meal set!</label><br>
+			<input type="checkbox" id="meal1" value="Happy Meal :D (199 Php)"> Happy Meal :D<br>
+			<input type="checkbox" id="meal2" value="Sad Meal :( (299 Php)"> Sad Meal :(<br>
+			<input type="checkbox" id="meal3" value="Angry Meal >:c (599 Php)"> Angry Meal >:c<br>
+			<input type="checkbox" id="meal4" value="Love Meal <3 (269 Php)"> Love Meal <3<br><br>
+
+		<button type="submit">Submit</button>
+		</form>
+	</nav>
+
+	<article id="wu">
+		<h3>Happy Meal :D ----- 199 Php</h3>
+			<ul>
+				<li>Big Happy Chicken :3</li>
+				<li>2x Big Boy Rice</li>
+				<li>Happy Coke</li>
+				<li>Joyful Coleslaw</li>
+				<li>Happy Toy</li>
+			</ul>
+		<h3>Sad Meal :( ----- 399 Php</h3>
+			<ul>
+				<li>3x Depressed Sausage</li>
+				<li>5x Spicy Crying Rice</li>
+				<li>Sad Water</li>
+				<li>Sad Cream Twirl</li>
+				<li>Wilted Rose Plushie</li>
+			</ul>
+		<h3>Angry Meal >:c ----- 599 Php</h3>
+			<ul>
+				<li>2x Burning Ham</li>
+				<li>2x Hell Sausage</li>
+				<li>3x Angry Wings</li>
+				<li>10x Hell Curry Rice</li>
+				<li>Lukewarm Water</li>
+				<li>Mad Spaghetti</li>
+				<li>Cup of Milk</li>
+			</ul>
+		<h3>Love Meal <3 ----- 269 Php</h3>
+			<ul>
+				<li>2x Spicy Cupid Chicken Wings</li>
+				<li>2x Sweet Rice</li>
+				<li>2x Sweet Fruit Salad</li>
+				<li>2x Love Coke</li>
+				<li>2x Creamy Mango Pie</li>
+				<li>2x Heart Keychain</li>
+			</ul>
+	</article>
+</section>
+	<script>
+		function saveData(event) {
+			event.preventDefault();
+
+			const name = document.getElementById("username").value;
+			const kontak = document.getElementById("contact").value;
+			const lokasyon = document.getElementById("address").value;
+			const order = [];
+
+			document.querySelectorAll('input[type="checkbox"]:checked').forEach(box => {
+				order.push(box.value);
+			});
+
+			localStorage.setItem("name", name);
+			localStorage.setItem("contact", kontak);
+			localStorage.setItem("address", lokasyon);
+			localStorage.setItem("order", JSON.stringify(order));
+			
+			window.location.href = "display.html";
+		}
+
+	</script>
+
+	<footer>
+		<p>Version 1.0.0 © 2025 Mcdollibee Foods Corporation. All rights reserved.</p>
+	</footer>
+</body>
+</html>

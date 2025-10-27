@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link rel="stylesheet" href="stylesheet.css">
+	<title>Mcdollibee | Order Receipt</title>
+</head>
+<body class="display-page">
+	<h1>Order Receipt</h1>
+
+	<p><b>Name:</b> <span id="displayName"></span></p>
+	<p><b>Phone Number:</b> <span id="displayContact"></span></p>
+	<p><b>Address:</b> <span id="displayAddress"></span></p>
+	<p><b>Order:</b> <span id="displayOrder"></span></p>
+
+	<h2>Thank you for ordering at Mcdollibee!</h2>
+	<h3>Please wait for your order.</h3>
+
+	<button onclick="goBack()">Go Back</button>
+
+	<script>
+
+		const name = localStorage.getItem("name");
+		const kontak = localStorage.getItem("contact");
+		const lokasyon = localStorage.getItem("address");
+		const order = JSON.parse(localStorage.getItem("order")) || [];
+
+		document.getElementById("displayName").textContent = name;
+		document.getElementById("displayContact").textContent = kontak;
+		document.getElementById("displayAddress").textContent = lokasyon;
+		document.getElementById("displayOrder").textContent = order.join(", ");
+
+		function goBack() {
+			window.location.href = "index.html";
+		}
+	</script>
+</bodyDisplay>
+</html>

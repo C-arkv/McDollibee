@@ -1,0 +1,105 @@
+* {
+	box-sizing: border-box;
+}
+
+body.display-page {
+	background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+		url("https://i.imgur.com/AbXb8rh.jpeg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	color: yellow;
+}
+
+body.index-page {
+	background-color: black;
+	font-family: Arial, Helvetica, sans-serif;
+	color: yellow;
+	margin: 0;
+	padding: 0;
+}
+
+header {
+	background-color: red;
+	padding: 10px;
+	text-align: center;
+	font-size: 18px;
+	color: yellow;
+	border-bottom: 4px solid yellow;
+}
+
+section {
+	display: flex;
+	flex-wrap: wrap;
+	border: 3px solid yellow; 
+	margin: 20px;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+nav {
+	flex: 1;
+	background: white;
+	color: black;
+	font-size: 15px;
+	padding: 30px;
+	border-right: 3px solid yellow; 
+}
+
+nav h2 {
+	color: red;
+}
+
+article {
+	flex: 3;
+	background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+              url("https://i.imgur.com/YTTYIbe.jpeg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	font-size: 15px;
+	padding: 40px;
+	color: yellow;
+}
+
+button {
+	background-color: white;
+	border-radius: 7px;
+	border: 2px solid red;
+	cursor: pointer;
+	padding: 5px 10px;
+	transition: 0.3s;
+}
+
+button:hover {
+	background-color: red;
+	color: white;
+}
+
+input {
+	cursor: pointer;
+	margin-bottom: 10px;
+	border: 1px solid red;
+	border-radius: 4px;
+	padding: 5px;
+}
+
+footer {
+	background-color: yellow;
+	padding: 10px;
+	text-align: center;
+	color: red;
+	font-size: 18px;
+	border-top: 4px solid red;
+}
+
+@media (max-width: 600px) {
+	section {
+		flex-direction: column;
+  	}
+
+	nav {
+		border-right: none;
+		border-bottom: 3px solid yellow;
+	}
+}
